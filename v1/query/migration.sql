@@ -29,3 +29,30 @@ INSERT INTO `course` (`id`, `category_id`, `name`, `description`, `image`, `tota
 (3, 3, 'Physics Fundamentals', 'Mechanics, motion, and energy', NULL, 35.00, 150.00, 1, 'admin', '2025-08-26 10:10:00'),
 (4, 4, 'Organic Chemistry', 'Organic compounds and reactions', NULL, 32.00, 140.00, 1, 'admin', '2025-08-26 10:15:00'),
 (5, 5, 'English Literature', 'Classic and modern literature', NULL, 28.00, 110.00, 1, 'admin', '2025-08-26 10:20:00');
+
+--- Role ---
+INSERT INTO `role` (`id`, `name`, `code`) VALUES
+(1, 'Admin', 'ADMIN'),
+(2, 'Teacher', 'TEACHER'),
+(3, 'Student', 'STUDENT'),
+(4, 'Staff', 'STAFF'),
+(5, 'Guest', 'GUEST');
+
+--- User ---
+INSERT INTO `user` (`id`, `role_id`, `username`, `password`, `is_active`, `created_by`, `created_at`) VALUES
+(1, 1, 'admin', 'Hello@123', 1, 'Admin', '2025-08-26 10:30:00'),
+(2, 2, 'jdoe', 'Hello@123', 1, 'Admin', '2025-08-26 10:32:00'),
+(3, 3, 'mlee', 'Hello@123', 1, 'Admin', '2025-08-26 10:34:00'),
+(4, 4, 'staff1', 'Hello@123', 1, 'Admin', '2025-08-26 10:36:00'),
+(5, 5, 'guest1', 'Hello@123', 1, 'Admin', '2025-08-26 10:38:00');
+
+--- Class Room ---
+INSERT INTO `class_room` (
+    `id`, `teacher_id`, `course_id`, `course_generation`, `course_price`, `class_discount`, `class_discount_price`, `class_price`, 
+    `learning_type`, `class_status`, `class_shift`, `start_time`, `end_time`, `start_date`, `end_date`, `note`, `is_active`, `created_by`, `created_at`
+) VALUES
+(1, 1, 1, 1, 120.00, 10.00, 12.00, 108.00, 'Offline', 'upcoming', 'Morning', '2025-09-01 08:00:00', '2025-09-01 10:00:00', '2025-09-01', '2025-12-01', 'First science class', 1, 'admin', '2025-08-26 11:00:00'),
+(2, 2, 2, 1, 100.00, 5.00, 5.00, 95.00, 'Online', 'active', 'Evening', '2025-09-02 18:00:00', '2025-09-02 20:00:00', '2025-09-02', '2025-12-02', 'Algebra class', 1, 'admin', '2025-08-26 11:05:00'),
+(3, 3, 3, 2, 150.00, 15.00, 22.50, 127.50, 'Offline', 'completed', 'Afternoon', '2025-09-03 13:00:00', '2025-09-03 15:00:00', '2025-09-03', '2025-12-03', 'Physics class', 1, 'admin', '2025-08-26 11:10:00'),
+(4, 4, 4, 1, 140.00, 10.00, 14.00, 126.00, 'Online', 'upcoming', 'Morning', '2025-09-04 08:00:00', '2025-09-04 10:00:00', '2025-09-04', '2025-12-04', 'Chemistry class', 1, 'admin', '2025-08-26 11:15:00'),
+(5, 5, 5, 1, 110.00, 5.00, 5.50, 104.50, 'Offline', 'active', 'Evening', '2025-09-05 18:00:00', '2025-09-05 20:00:00', '2025-09-05', '2025-12-05', 'English class', 1, 'admin', '2025-08-26 11:20:00');
